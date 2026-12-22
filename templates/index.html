@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta http-equiv="refresh" content="5">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>System Monitoring Dashboard</h1>
+        <p>Real-Time System Performance & Log Management</p>
+    </header>
+
+    <main class="container">
+
+        <section class="monitor-grid">
+
+            <div class="card">
+                <h2>CPU Usage</h2>
+                <p class="metric">{{ cpu }}%</p>
+                <p>Processor Performance</p>
+            </div>
+
+            <div class="card">
+                <h2>RAM Usage</h2>
+                <p class="metric">{{ ram }}%</p>
+                <p>Memory Utilization</p>
+            </div>
+
+            <div class="card">
+                <h2>Disk Usage</h2>
+                <p class="metric">{{ disk }}%</p>
+                <p>Storage Utilization</p>
+            </div>
+
+            <div class="card">
+                <h2>System Uptime</h2>
+                <p class="metric">{{ hour }}h {{ minutes }}m</p>
+                <p>Time Since Last Boot</p>
+            </div>
+
+        </section>
+
+        <section class="health-status {{ health_status|lower }}">
+            <h2>System Health Status</h2>
+            <h3>{{ health_status }}</h3>
+
+            {% if health_status == "Critical" %}
+                <p>CRITICAL ALERT: System resource usage is very high!</p>
+            {% elif health_status == "Warning" %}
+                <p>WARNING: System resource usage is high!</p>
+            {% else %}
+                <p>System is operating normally.</p>
+            {% endif %}
+        </section>
+
+        <section class="section history-section">
+            <h2>System History</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>CPU</th>
+                            <th>RAM</th>
+                            <th>Disk</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for row in history %}
+                        <tr>
+                            <td>{{ row[0] }}</td>
+                            <td>{{ row[1] }}%</td>
+                            <td>{{ row[2] }}%</td>
+                            <td>{{ row[3] }}%</td>
+                            <td>{{ row[4] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section logs-section">
+            <h2>System Logs</h2>
+
+            <div class="log-container">
+                {% for log in logs %}
+                    <p>{{ log }}</p>
+                {% else %}
+                    <p>No logs available.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>System Monitoring and Log Management Tool</p>
+        <p>Developed using Python, Flask, SQLite, HTML and CSS</p>
+    </footer>
+
+</body>
+</html>
